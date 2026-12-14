@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_produto_abc_xyz
+    description: "Dimensão de SKUs enriquecida com classificação Pareto ABC e variabilidade XYZ."
+    columns:
+      - name: sku_id
+        tests:
+          - unique
+          - not_null
+      - name: classe_abc
+        tests:
+          - accepted_values:
+              values: ['A', 'B', 'C']
+      - name: classe_xyz
+        tests:
+          - accepted_values:
+              values: ['X', 'Y', 'Z']
+
+  - name: fct_sop_diario
+    description: "Movimentação diária de estoque, vendas, ruptura, DOI e OSA por local e SKU."
+    columns:
+      - name: data_movimentacao
+        tests:
+          - not_null
+      - name: sku_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_produto_abc_xyz')
+              field: sku_id
+      - name: status_cobertura
+        tests:
+          - accepted_values:
+              values: ['Risco de Ruptura', 'Excesso / Encalhe', 'Saudável']
+
+  - name: fct_acuracidade_forecast
+    description: "Comparativo mensal entre forecast comercial e demanda real (MAPE e Bias)."
+    columns:
+      - name: ano_mes
+        tests:
+          - not_null
+      - name: sku_id
+        tests:
+          - not_null

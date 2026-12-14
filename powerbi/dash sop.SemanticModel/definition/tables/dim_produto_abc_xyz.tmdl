@@ -1,0 +1,138 @@
+table dim_produto_abc_xyz
+	lineageTag: b4b198f0-5a4a-4cdd-a8e1-0f9fc53c1a6e
+
+	column sku_id
+		dataType: string
+		lineageTag: ff14ea1a-2d38-461a-a913-439360b5e89d
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_produto
+		dataType: string
+		lineageTag: 1125fe01-1261-4dc5-95e4-799d57bb3fe8
+		summarizeBy: none
+		sourceColumn: nome_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: e3a5320d-9aa6-4a96-a5f2-b91cc411b0df
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column fornecedor
+		dataType: string
+		lineageTag: eb30938a-b09f-444a-8e15-0497a5ea0a6e
+		summarizeBy: none
+		sourceColumn: fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_unitario
+		dataType: double
+		lineageTag: eeb83c5c-e1d8-4953-978e-ea7476ec4ed7
+		summarizeBy: sum
+		sourceColumn: custo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column preco_venda
+		dataType: double
+		lineageTag: 132354fe-3c18-4829-a161-8adfcafa4bf6
+		summarizeBy: sum
+		sourceColumn: preco_venda
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column margem_bruta_pct
+		dataType: double
+		lineageTag: 78f63348-901d-4860-96b7-72aaafd50985
+		summarizeBy: sum
+		sourceColumn: margem_bruta_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lead_time_contratado_dias
+		dataType: int64
+		formatString: 0
+		lineageTag: 40b1738b-d476-4d71-b14f-625957b9be79
+		summarizeBy: sum
+		sourceColumn: lead_time_contratado_dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column estoque_seguranca_dias
+		dataType: int64
+		formatString: 0
+		lineageTag: a792c014-9906-4d02-bbf0-cef52031377f
+		summarizeBy: sum
+		sourceColumn: estoque_seguranca_dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column receita_potencial_ano
+		dataType: double
+		lineageTag: c0ca955e-a60e-4dca-b467-5628ce03876d
+		summarizeBy: sum
+		sourceColumn: receita_potencial_ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column coef_variacao
+		dataType: double
+		lineageTag: 8f18ddcc-73fb-4d62-976a-f35f4e597870
+		summarizeBy: sum
+		sourceColumn: coef_variacao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column classe_abc
+		dataType: string
+		lineageTag: e0e55b20-bcba-4e3b-bacc-0ccbffa47b59
+		summarizeBy: none
+		sourceColumn: classe_abc
+
+		annotation SummarizationSetBy = Automatic
+
+	column classe_xyz
+		dataType: string
+		lineageTag: f39daa38-3f7c-4c4a-bc33-197508f14438
+		summarizeBy: none
+		sourceColumn: classe_xyz
+
+		annotation SummarizationSetBy = Automatic
+
+	column matriz_abc_xyz
+		dataType: string
+		lineageTag: 93c0455b-529f-4bd7-a2ba-210833d9946d
+		summarizeBy: none
+		sourceColumn: matriz_abc_xyz
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_produto_abc_xyz = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"portfolio-bi-sop_Database" = Fonte{[Name="portfolio-bi-sop",Kind="Database"]}[Data],
+				    sop_analytics_gold_Schema = #"portfolio-bi-sop_Database"{[Name="sop_analytics_gold",Kind="Schema"]}[Data],
+				    dim_produto_abc_xyz_Table = sop_analytics_gold_Schema{[Name="dim_produto_abc_xyz",Kind="Table"]}[Data]
+				in
+				    dim_produto_abc_xyz_Table
+

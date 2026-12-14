@@ -1,0 +1,165 @@
+table _Medidas
+	lineageTag: 10000000-0000-0000-0000-000000000001
+
+	measure 'Receita Realizada' = SUM(fct_sop_diario[receita_realizada])
+		formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+		displayFolder: 01. Financeiro & Vendas
+		lineageTag: 10000000-0000-0000-0000-000000000002
+
+	measure 'Margem Realizada' = SUM(fct_sop_diario[margem_realizada])
+		formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+		displayFolder: 01. Financeiro & Vendas
+		lineageTag: 10000000-0000-0000-0000-000000000003
+
+	measure 'Margem Realizada %' = DIVIDE([Margem Realizada], [Receita Realizada], 0)
+		formatString: 0.0%
+		displayFolder: 01. Financeiro & Vendas
+		lineageTag: 10000000-0000-0000-0000-000000000004
+
+	measure 'Perda por Ruptura (R$)' = SUM(fct_sop_diario[receita_perdida_ruptura])
+		formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+		displayFolder: 01. Financeiro & Vendas
+		lineageTag: 10000000-0000-0000-0000-000000000005
+
+	measure 'Demanda Real (Un.)' = SUM(fct_sop_diario[demanda_real])
+		formatString: #,##0
+		displayFolder: 01. Financeiro & Vendas
+		lineageTag: 10000000-0000-0000-0000-000000000006
+
+	measure 'Volume Vendido (Un.)' = SUM(fct_sop_diario[qtd_vendida])
+		formatString: #,##0
+		displayFolder: 01. Financeiro & Vendas
+		lineageTag: 10000000-0000-0000-0000-000000000007
+
+	measure 'Valor Estoque Atual (R$)' =
+			VAR UltimaData = MAX(fct_sop_diario[data_movimentacao])
+			RETURN
+			CALCULATE(
+			    SUM(fct_sop_diario[valor_estoque_custo]),
+			    fct_sop_diario[data_movimentacao] = UltimaData
+			)
+		formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+		displayFolder: 02. Estoque & Cobertura
+		lineageTag: 10000000-0000-0000-0000-000000000008
+
+	measure 'Estoque Final (Un.)' =
+			VAR UltimaData = MAX(fct_sop_diario[data_movimentacao])
+			RETURN
+			CALCULATE(
+			    SUM(fct_sop_diario[estoque_final]),
+			    fct_sop_diario[data_movimentacao] = UltimaData
+			)
+		formatString: #,##0
+		displayFolder: 02. Estoque & Cobertura
+		lineageTag: 10000000-0000-0000-0000-000000000009
+
+	measure 'DOI Médio (Dias)' = AVERAGE(fct_sop_diario[doi_dias])
+		formatString: 0.0
+		displayFolder: 02. Estoque & Cobertura
+		lineageTag: 10000000-0000-0000-0000-000000000010
+
+	measure 'OSA %' = AVERAGE(fct_sop_diario[flag_osa_disponivel])
+		formatString: 0.0%
+		displayFolder: 02. Estoque & Cobertura
+		lineageTag: 10000000-0000-0000-0000-000000000011
+
+	measure 'Dias em Ruptura' = SUM(fct_sop_diario[flag_ruptura])
+		formatString: #,##0
+		displayFolder: 02. Estoque & Cobertura
+		lineageTag: 10000000-0000-0000-0000-000000000012
+
+	measure 'Qtd SKUs' = DISTINCTCOUNT(dim_produto_abc_xyz[sku_id])
+		formatString: #,##0
+		displayFolder: 02. Estoque & Cobertura
+		lineageTag: 10000000-0000-0000-0000-000000000013
+
+	measure 'Forecast (Un.)' = SUM(fct_acuracidade_forecast[qtd_forecast])
+		formatString: #,##0
+		displayFolder: 03. Forecast & S&OP
+		lineageTag: 10000000-0000-0000-0000-000000000014
+
+	measure 'MAPE %' = AVERAGE(fct_acuracidade_forecast[mape_pct])
+		formatString: 0.0%
+		displayFolder: 03. Forecast & S&OP
+		lineageTag: 10000000-0000-0000-0000-000000000015
+
+	measure 'Acuracidade Forecast %' = 1 - [MAPE %]
+		formatString: 0.0%
+		displayFolder: 03. Forecast & S&OP
+		lineageTag: 10000000-0000-0000-0000-000000000016
+
+	measure 'Bias Forecast %' = AVERAGE(fct_acuracidade_forecast[bias_pct])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03. Forecast & S&OP
+		lineageTag: 10000000-0000-0000-0000-000000000017
+
+	measure 'OTD Fornecedores %' =
+			DIVIDE(
+			    CALCULATE(COUNTROWS(stg_compras_transito), stg_compras_transito[dias_atraso] = 0),
+			    COUNTROWS(stg_compras_transito),
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: 04. Compras & Fornecedores
+		lineageTag: 10000000-0000-0000-0000-000000000018
+
+	measure 'Atraso Médio Entrega (Dias)' = AVERAGE(stg_compras_transito[dias_atraso])
+		formatString: 0.0
+		displayFolder: 04. Compras & Fornecedores
+		lineageTag: 10000000-0000-0000-0000-000000000019
+
+	measure 'Lead Time Real Médio (Dias)' = AVERAGE(stg_compras_transito[lead_time_real_dias])
+		formatString: 0.0
+		displayFolder: 04. Compras & Fornecedores
+		lineageTag: 10000000-0000-0000-0000-000000000020
+
+	measure 'Ponto Pedido Simulado (Un.)' =
+			VAR DiasExtras = SELECTEDVALUE(Param_Atraso_LT[Dias Atraso Extra], 0)
+			VAR VarDemanda = SELECTEDVALUE(Param_Variacao_Demanda[Variacao Demanda %], 0)
+			RETURN
+			SUMX(
+			    dim_produto_abc_xyz,
+			    VAR DemandaDiariaBase =
+			        CALCULATE(DIVIDE(SUM(fct_sop_diario[demanda_real]), DISTINCTCOUNT(fct_sop_diario[data_movimentacao]))) * (1 + VarDemanda)
+			    VAR CicloReposicao =
+			        dim_produto_abc_xyz[lead_time_contratado_dias] + dim_produto_abc_xyz[estoque_seguranca_dias] + DiasExtras
+			    RETURN
+			    ROUNDUP(DemandaDiariaBase * CicloReposicao, 0)
+			)
+		formatString: #,##0
+		displayFolder: 05. Simulador What-If
+		lineageTag: 10000000-0000-0000-0000-000000000021
+
+	measure 'Necessidade Compra Simulada (Un.)' = SUMX(dim_produto_abc_xyz, MAX(0, [Ponto Pedido Simulado (Un.)] - [Estoque Final (Un.)]))
+		formatString: #,##0
+		displayFolder: 05. Simulador What-If
+		lineageTag: 10000000-0000-0000-0000-000000000022
+
+	measure 'Investimento Compra Simulado (R$)' =
+			VAR DiasExtras = SELECTEDVALUE(Param_Atraso_LT[Dias Atraso Extra], 0)
+			VAR VarDemanda = SELECTEDVALUE(Param_Variacao_Demanda[Variacao Demanda %], 0)
+			RETURN
+			SUMX(
+			    dim_produto_abc_xyz,
+			    VAR EstoqueAtualSKU = [Estoque Final (Un.)]
+			    VAR DemandaDiariaSKU = CALCULATE(DIVIDE(SUM(fct_sop_diario[demanda_real]), DISTINCTCOUNT(fct_sop_diario[data_movimentacao]))) * (1 + VarDemanda)
+			    VAR PPSimulado = ROUNDUP(DemandaDiariaSKU * (dim_produto_abc_xyz[lead_time_contratado_dias] + dim_produto_abc_xyz[estoque_seguranca_dias] + DiasExtras), 0)
+			    VAR QtdComprar = MAX(0, PPSimulado - EstoqueAtualSKU)
+			    RETURN
+			    QtdComprar * dim_produto_abc_xyz[custo_unitario]
+			)
+		formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+		displayFolder: 05. Simulador What-If
+		lineageTag: 10000000-0000-0000-0000-000000000023
+
+	column Value
+		dataType: int64
+		isHidden
+		lineageTag: 10000000-0000-0000-0000-000000000024
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Medidas = calculated
+		mode: import
+		source = { BLANK() }
+

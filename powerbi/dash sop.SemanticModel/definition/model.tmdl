@@ -1,0 +1,30 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_produto_abc_xyz","fct_acuracidade_forecast","fct_sop_diario","stg_compras_transito"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table dim_produto_abc_xyz
+ref table fct_acuracidade_forecast
+ref table fct_sop_diario
+ref table DateTableTemplate_f00ac865-4eff-4e74-910f-85bb2ed9b731
+ref table stg_compras_transito
+ref table LocalDateTable_53f92661-9ba4-4a3d-80e3-88e0c687b7cf
+ref table LocalDateTable_e6f44294-4c61-41e8-bae2-c8235a0d7fa0
+ref table _Medidas
+ref table d_Calendario
+ref table d_Locais
+ref table Param_Atraso_LT
+ref table Param_Variacao_Demanda
+
+ref cultureInfo pt-BR
+

@@ -1,0 +1,50 @@
+table d_Calendario
+	lineageTag: 20000000-0000-0000-0000-000000000001
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 20000000-0000-0000-0000-000000000002
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column AnoMes
+		dataType: string
+		lineageTag: 20000000-0000-0000-0000-000000000003
+		summarizeBy: none
+		sourceColumn: [AnoMes]
+
+	column MesNum
+		dataType: int64
+		isHidden
+		lineageTag: 20000000-0000-0000-0000-000000000004
+		summarizeBy: sum
+		sourceColumn: [MesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNome
+		dataType: string
+		lineageTag: 20000000-0000-0000-0000-000000000005
+		summarizeBy: none
+		sourceColumn: [MesNome]
+		sortByColumn: MesNum
+
+	column Trimestre
+		dataType: string
+		lineageTag: 20000000-0000-0000-0000-000000000006
+		summarizeBy: none
+		sourceColumn: [Trimestre]
+
+	partition d_Calendario = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2026, 1, 1), DATE(2026, 12, 31)),
+				    "AnoMes", FORMAT([Date], "YYYY-MM"),
+				    "MesNum", MONTH([Date]),
+				    "MesNome", FORMAT([Date], "MMM"),
+				    "Trimestre", "T" & QUARTER([Date])
+				)
+

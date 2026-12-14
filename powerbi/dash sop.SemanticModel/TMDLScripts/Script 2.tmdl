@@ -1,0 +1,9 @@
+createOrReplace
+
+	ref table fct_acuracidade_forecast
+
+		column data_mes = DATE(VALUE(LEFT(fct_acuracidade_forecast[ano_mes], 4)), VALUE(RIGHT(fct_acuracidade_forecast[ano_mes], 2)), 1)
+			dataType: dateTime
+			formatString: dd/mm/yyyy
+			lineageTag: 60000000-0000-0000-0000-000000000001
+			summarizeBy: none

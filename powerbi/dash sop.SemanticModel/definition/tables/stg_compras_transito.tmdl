@@ -1,0 +1,124 @@
+table stg_compras_transito
+	lineageTag: a65d6504-4705-472c-8476-c679b974ee91
+
+	column pedido_compra_id
+		dataType: string
+		lineageTag: 98b503b0-a9f0-4e8e-8bc8-3156e059ece6
+		summarizeBy: none
+		sourceColumn: pedido_compra_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_id
+		dataType: string
+		lineageTag: 86682c09-d19f-4cde-a961-0369fe420d43
+		summarizeBy: none
+		sourceColumn: local_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_id
+		dataType: string
+		lineageTag: 3673a05f-3fc4-4528-9845-8dfa26fcf375
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fornecedor
+		dataType: string
+		lineageTag: 487928fd-3309-4336-9252-289716955a7b
+		summarizeBy: none
+		sourceColumn: fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_emissao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: feb2ef94-58e9-47a4-b3bb-fe774e200e1f
+		summarizeBy: none
+		sourceColumn: data_emissao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_prevista_entrega
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 448b9ffb-06e1-4d63-86cc-b3a3b60776c3
+		summarizeBy: none
+		sourceColumn: data_prevista_entrega
+
+		variation Variação
+			isDefault
+			relationship: 733dfe55-b263-4201-8e34-4f9af7fd2222
+			defaultHierarchy: LocalDateTable_53f92661-9ba4-4a3d-80e3-88e0c687b7cf.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_real_entrega
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fb09c27c-6b64-43e1-ae30-161a75507f93
+		summarizeBy: none
+		sourceColumn: data_real_entrega
+
+		variation Variação
+			isDefault
+			relationship: 80e97784-8726-46bd-9ffe-911be4e93e69
+			defaultHierarchy: LocalDateTable_e6f44294-4c61-41e8-bae2-c8235a0d7fa0.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column lead_time_real_dias
+		dataType: int64
+		formatString: 0
+		lineageTag: 640ad31f-188e-44b9-bb71-a375fdc0917a
+		summarizeBy: sum
+		sourceColumn: lead_time_real_dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_atraso
+		dataType: int64
+		formatString: 0
+		lineageTag: 2af1c9af-ea2d-403c-851d-c3a76e38ed44
+		summarizeBy: sum
+		sourceColumn: dias_atraso
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_pedida
+		dataType: int64
+		formatString: 0
+		lineageTag: d118c99a-4daa-40a5-89a0-c144bab4fe71
+		summarizeBy: sum
+		sourceColumn: qtd_pedida
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_entrega
+		dataType: string
+		lineageTag: bc30dbc1-2840-486e-bf22-e80b6f7b8e80
+		summarizeBy: none
+		sourceColumn: status_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	partition stg_compras_transito = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"portfolio-bi-sop_Database" = Fonte{[Name="portfolio-bi-sop",Kind="Database"]}[Data],
+				    sop_analytics_silver_Schema = #"portfolio-bi-sop_Database"{[Name="sop_analytics_silver",Kind="Schema"]}[Data],
+				    stg_compras_transito_View = sop_analytics_silver_Schema{[Name="stg_compras_transito",Kind="View"]}[Data]
+				in
+				    stg_compras_transito_View
+

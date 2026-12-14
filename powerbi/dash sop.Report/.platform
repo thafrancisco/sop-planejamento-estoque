@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "dash sop"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "070c0e44-e2c2-430d-88ee-17db43c703a7"
+  }
+}

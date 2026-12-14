@@ -1,0 +1,181 @@
+table fct_sop_diario
+	lineageTag: e7ebfe44-b664-47e7-993b-cf621590821a
+
+	column data_movimentacao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a1a8dc50-0b2c-489a-967a-eb4901790311
+		summarizeBy: none
+		sourceColumn: data_movimentacao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano_mes
+		dataType: string
+		lineageTag: e20cb9b6-ed3a-4d14-9b10-1872b3f7cde1
+		summarizeBy: none
+		sourceColumn: ano_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_id
+		dataType: string
+		lineageTag: f87cef6a-401a-472e-8607-f3ba7c72ad16
+		summarizeBy: none
+		sourceColumn: local_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_id
+		dataType: string
+		lineageTag: f8e4f660-f782-4fdd-9a03-36db84c68fdf
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column estoque_inicial
+		dataType: int64
+		formatString: 0
+		lineageTag: 532a275e-7e37-47b2-aefd-3018ca2f8811
+		summarizeBy: sum
+		sourceColumn: estoque_inicial
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_entrada_compra
+		dataType: int64
+		formatString: 0
+		lineageTag: a3b45d4c-4f30-4521-88b2-aee1876737b9
+		summarizeBy: sum
+		sourceColumn: qtd_entrada_compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column demanda_real
+		dataType: int64
+		formatString: 0
+		lineageTag: e1bbc6bc-38b2-42c2-9357-f0f2d1fa5f6e
+		summarizeBy: sum
+		sourceColumn: demanda_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_vendida
+		dataType: int64
+		formatString: 0
+		lineageTag: 97d0b612-946a-4354-89e3-b346ea6d5d13
+		summarizeBy: sum
+		sourceColumn: qtd_vendida
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_ruptura
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b24ef8b-e357-46aa-9103-a836d1122814
+		summarizeBy: sum
+		sourceColumn: qtd_ruptura
+
+		annotation SummarizationSetBy = Automatic
+
+	column estoque_final
+		dataType: int64
+		formatString: 0
+		lineageTag: f601c599-eee3-4793-a762-5816cb68d920
+		summarizeBy: sum
+		sourceColumn: estoque_final
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_ruptura
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b99a890-fb41-48bf-b365-2474fca76fb7
+		summarizeBy: sum
+		sourceColumn: flag_ruptura
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_osa_disponivel
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f754760-72e9-4906-b4f5-bae9634d8ce3
+		summarizeBy: sum
+		sourceColumn: flag_osa_disponivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_estoque_custo
+		dataType: double
+		lineageTag: 3fef10ce-fc54-4a3a-b5d1-dc5058e26566
+		summarizeBy: sum
+		sourceColumn: valor_estoque_custo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column receita_realizada
+		dataType: double
+		lineageTag: 8690c03d-f478-4c0c-b0d4-24fe77fd7fea
+		summarizeBy: sum
+		sourceColumn: receita_realizada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column margem_realizada
+		dataType: double
+		lineageTag: 8d9cef17-b9b1-4302-96ff-2f322ee916a1
+		summarizeBy: sum
+		sourceColumn: margem_realizada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column receita_perdida_ruptura
+		dataType: double
+		lineageTag: 4a8b558d-a70d-45d8-81e1-99c692bb3a6b
+		summarizeBy: sum
+		sourceColumn: receita_perdida_ruptura
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column doi_dias
+		dataType: double
+		lineageTag: 4235f27e-6a49-4f26-b1bb-79c5e2e02b02
+		summarizeBy: sum
+		sourceColumn: doi_dias
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column status_cobertura
+		dataType: string
+		lineageTag: 194daa35-c2c8-4136-8a42-bc2c4dbf623b
+		summarizeBy: none
+		sourceColumn: status_cobertura
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_sop_diario = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"portfolio-bi-sop_Database" = Fonte{[Name="portfolio-bi-sop",Kind="Database"]}[Data],
+				    sop_analytics_gold_Schema = #"portfolio-bi-sop_Database"{[Name="sop_analytics_gold",Kind="Schema"]}[Data],
+				    fct_sop_diario_Table = sop_analytics_gold_Schema{[Name="fct_sop_diario",Kind="Table"]}[Data]
+				in
+				    fct_sop_diario_Table
+
+	annotation PBI_ResultType = Table
+

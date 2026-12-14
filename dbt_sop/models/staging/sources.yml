@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: portfolio-bi-sop
+    schema: sop_bronze
+    tables:
+      - name: dim_produtos
+      - name: fct_movimentacao_diaria
+      - name: fct_compras_transito
+      - name: fct_forecast_mensal

@@ -1,0 +1,36 @@
+table d_Locais
+	lineageTag: 30000000-0000-0000-0000-000000000001
+
+	column local_id
+		dataType: string
+		isKey
+		lineageTag: 30000000-0000-0000-0000-000000000002
+		summarizeBy: none
+		sourceColumn: [local_id]
+
+	column nome_local
+		dataType: string
+		lineageTag: 30000000-0000-0000-0000-000000000003
+		summarizeBy: none
+		sourceColumn: [nome_local]
+
+	column tipo_unidade
+		dataType: string
+		lineageTag: 30000000-0000-0000-0000-000000000004
+		summarizeBy: none
+		sourceColumn: [tipo_unidade]
+
+	partition d_Locais = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "local_id", STRING,
+				    "nome_local", STRING,
+				    "tipo_unidade", STRING,
+				    {
+				        {"CD-SP", "CD São Paulo", "Centro de Distribuição"},
+				        {"LOJA-01", "Loja 01 - Flagship", "Loja Física"},
+				        {"LOJA-02", "Loja 02 - Shopping", "Loja Física"}
+				    }
+				)
+

@@ -1,0 +1,14 @@
+table Param_Variacao_Demanda
+	lineageTag: 50000000-0000-0000-0000-000000000001
+
+	column 'Variacao Demanda %'
+		dataType: double
+		formatString: +0%;-0%;0%
+		lineageTag: 50000000-0000-0000-0000-000000000002
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition Param_Variacao_Demanda = calculated
+		mode: import
+		source = GENERATESERIES(-0.30, 0.50, 0.05)
+

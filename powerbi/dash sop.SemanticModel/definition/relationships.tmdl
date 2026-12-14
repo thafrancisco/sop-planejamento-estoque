@@ -1,0 +1,46 @@
+relationship AutoDetected_ff64ef63-dcfe-4b86-a43e-e263bc195dc8
+	fromColumn: fct_acuracidade_forecast.sku_id
+	toColumn: dim_produto_abc_xyz.sku_id
+
+relationship AutoDetected_30ee1f3a-73e4-4c67-9157-a6f8cc6642a4
+	fromColumn: fct_sop_diario.sku_id
+	toColumn: dim_produto_abc_xyz.sku_id
+
+relationship 733dfe55-b263-4201-8e34-4f9af7fd2222
+	joinOnDateBehavior: datePartOnly
+	fromColumn: stg_compras_transito.data_prevista_entrega
+	toColumn: LocalDateTable_53f92661-9ba4-4a3d-80e3-88e0c687b7cf.Date
+
+relationship 80e97784-8726-46bd-9ffe-911be4e93e69
+	joinOnDateBehavior: datePartOnly
+	fromColumn: stg_compras_transito.data_real_entrega
+	toColumn: LocalDateTable_e6f44294-4c61-41e8-bae2-c8235a0d7fa0.Date
+
+relationship AutoDetected_7698910c-6149-4da7-83e3-7a680dc94481
+	fromColumn: stg_compras_transito.sku_id
+	toColumn: dim_produto_abc_xyz.sku_id
+
+relationship 00eeb990-9c31-ba85-7984-460c269c8a17
+	fromColumn: fct_sop_diario.data_movimentacao
+	toColumn: d_Calendario.Data
+
+relationship 813d38f1-560c-04b5-bbc9-5198edd5846f
+	fromColumn: stg_compras_transito.data_emissao
+	toColumn: d_Calendario.Data
+
+relationship aa61b038-b5fd-a94b-3810-81a6391022da
+	fromColumn: fct_sop_diario.local_id
+	toColumn: d_Locais.local_id
+
+relationship ee942a30-3c05-69ce-35b2-939933eb9467
+	fromColumn: fct_acuracidade_forecast.local_id
+	toColumn: d_Locais.local_id
+
+relationship 44345d1b-bc1a-19c6-448b-2d07c26fad46
+	fromColumn: stg_compras_transito.local_id
+	toColumn: d_Locais.local_id
+
+relationship cba53141-a9d7-e510-7253-6adeb2ef96d2
+	fromColumn: fct_acuracidade_forecast.data_mes
+	toColumn: d_Calendario.Data
+

@@ -1,0 +1,121 @@
+table fct_acuracidade_forecast
+	lineageTag: 826e73b0-032d-405d-9ee9-2a648270e9c2
+
+	column ano_mes
+		dataType: string
+		lineageTag: db146d65-27a9-41e2-a03a-8164f73135b1
+		summarizeBy: none
+		sourceColumn: ano_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_id
+		dataType: string
+		lineageTag: b5f82b37-b4a1-42b2-9a34-7f21a300d9c2
+		summarizeBy: none
+		sourceColumn: local_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_id
+		dataType: string
+		lineageTag: 5b2c29a5-54c8-431e-89e4-33b021993254
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_forecast
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c77e21c-208d-484b-b4fa-2272630e9963
+		summarizeBy: sum
+		sourceColumn: qtd_forecast
+
+		annotation SummarizationSetBy = Automatic
+
+	column demanda_real_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 565d46e6-644a-465a-8437-c1ead7c51129
+		summarizeBy: sum
+		sourceColumn: demanda_real_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_vendida_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 34ff8a87-7ac6-47f5-9007-4e64bf6fe4a8
+		summarizeBy: sum
+		sourceColumn: qtd_vendida_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_ruptura_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: befc8981-1f97-44e9-8993-9952e603c21e
+		summarizeBy: sum
+		sourceColumn: qtd_ruptura_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column osa_pct
+		dataType: double
+		lineageTag: a87edc96-8b74-4ef4-bcbe-1f7616b07cd7
+		summarizeBy: sum
+		sourceColumn: osa_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column erro_forecast_unidades
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e598290-b9db-4c29-89e2-e57fae20fe7d
+		summarizeBy: sum
+		sourceColumn: erro_forecast_unidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column mape_pct
+		dataType: double
+		lineageTag: 95df99f2-dd5a-4d84-b1d2-826b8e621e9d
+		summarizeBy: sum
+		sourceColumn: mape_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bias_pct
+		dataType: double
+		lineageTag: 14e1018f-4ed2-4658-bd7d-5f30771fc7a1
+		summarizeBy: sum
+		sourceColumn: bias_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_mes = DATE(VALUE(LEFT(fct_acuracidade_forecast[ano_mes], 4)), VALUE(RIGHT(fct_acuracidade_forecast[ano_mes], 2)), 1)
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 60000000-0000-0000-0000-000000000001
+		summarizeBy: none
+
+	partition fct_acuracidade_forecast = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"portfolio-bi-sop_Database" = Fonte{[Name="portfolio-bi-sop",Kind="Database"]}[Data],
+				    sop_analytics_gold_Schema = #"portfolio-bi-sop_Database"{[Name="sop_analytics_gold",Kind="Schema"]}[Data],
+				    fct_acuracidade_forecast_Table = sop_analytics_gold_Schema{[Name="fct_acuracidade_forecast",Kind="Table"]}[Data]
+				in
+				    fct_acuracidade_forecast_Table
+
+	annotation PBI_ResultType = Table
+

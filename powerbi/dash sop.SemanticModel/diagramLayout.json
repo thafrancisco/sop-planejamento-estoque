@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 8.8578050000000026,
+        "y": 17.715610000000005
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 424.2340663498523,
+            "y": 301.304558656927
+          },
+          "nodeIndex": "dim_produto_abc_xyz",
+          "nodeLineageTag": "b4b198f0-5a4a-4cdd-a8e1-0f9fc53c1a6e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "fct_acuracidade_forecast",
+          "nodeLineageTag": "826e73b0-032d-405d-9ee9-2a648270e9c2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 848.4681326997046,
+            "y": 514.58174026155336
+          },
+          "nodeIndex": "fct_sop_diario",
+          "nodeLineageTag": "e7ebfe44-b664-47e7-993b-cf621590821a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1132.4681326997047,
+            "y": 0
+          },
+          "nodeIndex": "stg_compras_transito",
+          "nodeLineageTag": "a65d6504-4705-472c-8476-c679b974ee91",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1416.4681326997047,
+            "y": 0
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "10000000-0000-0000-0000-000000000001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1233.0084133985495,
+            "y": 409.62688300000013
+          },
+          "nodeIndex": "d_Calendario",
+          "nodeLineageTag": "20000000-0000-0000-0000-000000000001",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1625.0997615588356,
+            "y": 417.68283400000013
+          },
+          "nodeIndex": "d_Locais",
+          "nodeLineageTag": "30000000-0000-0000-0000-000000000001",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2201.0633440973947,
+            "y": 50
+          },
+          "nodeIndex": "Param_Atraso_LT",
+          "nodeLineageTag": "40000000-0000-0000-0000-000000000001",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2593.3609497962398,
+            "y": 50
+          },
+          "nodeIndex": "Param_Variacao_Demanda",
+          "nodeLineageTag": "50000000-0000-0000-0000-000000000001",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 56.44739300537772,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}
